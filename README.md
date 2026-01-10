@@ -364,16 +364,20 @@ helper.trace_variable("user_id", "authenticate", "update_profile")
 helper.trace_path("login_endpoint", "database_query")
 # → 找出最短呼叫路徑，協助定位問題
 ```
+---
+
+## 🚀 Git 工作流與 Commit 命名規範（簡短）
+
+本專案遵循 GitHub Flow 與 Angular Conventional Commits。完整規範與範例請參考：
+
+- [docs/GIT_FLOW_COMMIT_GUIDELINES.md](./docs/GIT_FLOW_COMMIT_GUIDELINES.md)
+
 
 ## 📄 授權
 
 本專案採用 [MIT License](LICENSE) 授權。
 
-## 👨‍💻 作者
-
-**Trace Code Helper Team** - *POC Development*
-
 ---
 
 **⭐ 如果這個專案對你有幫助，請給個星星支持！**
-# trace-code-helper
+
