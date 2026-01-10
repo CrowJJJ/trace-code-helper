@@ -1,0 +1,20 @@
+# Trace Code Helper - 核心依賴
+# Python >= 3.10
+
+# 核心分析工具
+networkx>=3.2.1              # 圖結構與演算法
+matplotlib>=3.8.2            # 視覺化繪圖
+graphviz>=0.20.1             # 圖形渲染
+
+# 科學計算與 NLP
+scikit-learn>=1.3.0          # TF-IDF 向量化
+numpy>=1.24.0                # 數值計算
+pandas>=2.0.0                # 數據處理（選用）
+
+# AST 與程式碼分析  
+ast-comments>=1.1.2          # 帶註解的 AST 解析
+astroid>=3.0.0               # 進階 AST 分析（選用）
+
+# 開發與測試
+pytest>=7.0.0                # 測試框架
+black>=23.0.0                # 程式碼格式化（選用）
