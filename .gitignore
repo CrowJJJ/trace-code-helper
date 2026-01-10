@@ -76,10 +76,11 @@ data/models/
 .env.local
 
 # Output files
-output/
-*.html
-*.png
-*.pdf
+# NOTE: keep output/ and generated images in repo for demo purposes — do NOT ignore them
+# output/
+# *.html
+# *.png
+# *.pdf
 
 # Temporary files
 tmp/

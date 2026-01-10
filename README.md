@@ -49,7 +49,7 @@ helper.trace_path(source="authenticate", target="query_db")
 
 ### 1. 安裝依賴
 ```bash
-git clone https://github.com/your-username/trace-code-helper.git
+git clone https://github.com/CrowJJJ/trace-code-helper.git
 cd trace-code-helper
 python -m venv .venv
 .venv\Scripts\activate  # Windows
@@ -108,28 +108,77 @@ trace-code-helper/
 ├── output/                 # 視覺化圖片
 └── docs/                   # 技術文檔
 ```
-    source_func="authenticate",
-    show_visualization=True  # ✨ 自動產生圖片
-)
-# 輸出: DEF → USE → USE
-# 圖片: output/var_user_in_authenticate.png
 
-# 跨函數追蹤 + 視覺化
+## 範例輸出與視覺化
+
+以下示例顯示系統產生的典型追蹤結果與對應圖片（位於 `output/`）：
+
+### 使用者登入流程（示例）
+- 說明：以自然語言查詢為入口，系統會自動定位 Entry Point 並產生局部呼叫圖與資料流視覺化（包含變數追蹤）。
+
+程式碼範例：
+```python
+# 使用自然語言查詢並產生視覺化圖片
+result = helper.trace_by_query(
+    query="使用者登入流程",
+    show_visualization=True
+)
+```
+
+圖片預覽：
+
+![trace_使用者登入流程](./output/trace_使用者登入流程.png)
+*`output/trace_使用者登入流程.png` — 登入流程的局部呼叫圖與資料流示意。*
+
+---
+
+
+### 單一函數追蹤（範例）
+- 路徑摘要：DEF → USE → USE
+
+程式碼範例：
+```python
+# 在 authenticate() 內追蹤變數 'user'
+result = helper.trace_variable(
+    variable="user",
+    source_func="authenticate",
+    show_visualization=True
+)
+```
+
+圖片預覽：
+
+![var_user_in_authenticate](./output/var_user_in_authenticate.png)
+*`output/var_user_in_authenticate.png` — 顯示 `authenticate` 函數內的 Def‑Use 流向。*
+
+---
+
+### 跨函數變數追蹤（範例）
+- 說明：追蹤變數在不同函數之間的傳遞路徑，並同時展示呼叫鏈與資料流。
+
+程式碼範例：
+```python
+# 追蹤 username 從 authenticate 流向 query_db，並產生視覺化圖
 result = helper.trace_variable(
     variable="username",
     source_func="authenticate",
     target_func="query_db",
-    show_visualization=True  # ✨ 自動產生圖片
+    show_visualization=True
 )
-# 追蹤變數如何從 authenticate 流向 query_db
-# 圖片: output/var_username_authenticate_to_query_db.png
 ```
 
-**視覺化特色：**
-- ✅ **無亂碼**: 所有標籤使用英文 (PARAM, DEF, USE, RETURN)
-- ✅ **清楚易讀**: 等寬字體 (monospace) + 彩色標註
-- ✅ **函數分隔**: 函數框架清楚分隔，箭頭連接跨函數流向
-- ✅ **自動產生**: PNG 圖片自動儲存至 `output/` 目錄
+圖片預覽：
+
+![var_username_authenticate_to_query_db](./output/var_username_authenticate_to_query_db.png)
+*`output/var_username_authenticate_to_query_db.png` — 顯示跨函數的 Def‑Use Chain 與相關呼叫路徑。*
+
+---
+
+### 視覺化特色
+- ✅ 無亂碼：所有標籤採用英文（PARAM / DEF / USE / RETURN），搭配等寬字型顯示。  
+- ✅ 高可讀性：色彩區分不同類型節點（參數、定義、使用、回傳）。  
+- ✅ 函數結構清晰：每個函數以框架分隔，箭頭呈現函數間呼叫與資料流向。  
+- ✅ 自動化輸出：執行時自動將 PNG 存於 `output/`，方便展示與匯出。
 
 ---
 
