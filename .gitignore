@@ -1,0 +1,95 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# 專案特定 - 保留 output/ 展示圖片
+# output/
+
+# 臨時檔案
+*.tmp
+*.temp
+*.log
+*.bak
+*.orig
+
+# OS 特定
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Cache
+.cache/
+*.cache
+
+# Vector Database
+data/vector_db/
+data/cache/
+
+# Models
+data/models/
+*.pth
+*.pt
+*.h5
+
+# Environment variables
+.env
+.env.local
+
+# Output files
+output/
+*.html
+*.png
+*.pdf
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Project specific
+examples/user_management_system/user_data.db
+examples/user_management_system/logs/
